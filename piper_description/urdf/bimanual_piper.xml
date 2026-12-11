@@ -1,0 +1,187 @@
+<mujoco model="bimanual_agilex_piper">
+  <compiler angle="radian"/>
+  <option timestep="0.002" integrator="implicitfast" noslip_iterations="5" cone="elliptic"/>
+
+  <contact>
+    <exclude body1="left_link7" body2="left_link8"/>
+    <exclude body1="right_link7" body2="right_link8"/>
+  </contact>
+
+  <visual>
+    <global offwidth="640" offheight="480"/>
+    <headlight ambient="0.45 0.45 0.45" diffuse="0.6 0.6 0.6"/>
+  </visual>
+
+  <default>
+    <default class="left_main"/>
+    <default class="right_main"/>
+  </default>
+
+  <asset>
+    <mesh name="left_base_link" content_type="model/stl" file="../meshes/base_link.STL"/>
+    <mesh name="left_link1" content_type="model/stl" file="../meshes/link1.STL"/>
+    <mesh name="left_link2" content_type="model/stl" file="../meshes/link2.STL"/>
+    <mesh name="left_link3" content_type="model/stl" file="../meshes/link3.STL"/>
+    <mesh name="left_link4" content_type="model/stl" file="../meshes/link4.STL"/>
+    <mesh name="left_link5" content_type="model/stl" file="../meshes/link5.STL"/>
+    <mesh name="left_link6" content_type="model/stl" file="../meshes/link6.STL"/>
+    <mesh name="left_gripper_base" content_type="model/stl" file="../meshes/gripper_base.STL"/>
+    <mesh name="left_link7" content_type="model/stl" file="../meshes/link7.STL"/>
+    <mesh name="left_link8" content_type="model/stl" file="../meshes/link8.STL"/>
+    <mesh name="right_base_link" content_type="model/stl" file="../meshes/base_link.STL"/>
+    <mesh name="right_link1" content_type="model/stl" file="../meshes/link1.STL"/>
+    <mesh name="right_link2" content_type="model/stl" file="../meshes/link2.STL"/>
+    <mesh name="right_link3" content_type="model/stl" file="../meshes/link3.STL"/>
+    <mesh name="right_link4" content_type="model/stl" file="../meshes/link4.STL"/>
+    <mesh name="right_link5" content_type="model/stl" file="../meshes/link5.STL"/>
+    <mesh name="right_link6" content_type="model/stl" file="../meshes/link6.STL"/>
+    <mesh name="right_gripper_base" content_type="model/stl" file="../meshes/gripper_base.STL"/>
+    <mesh name="right_link7" content_type="model/stl" file="../meshes/link7.STL"/>
+    <mesh name="right_link8" content_type="model/stl" file="../meshes/link8.STL"/>
+  </asset>
+
+  <worldbody>
+    <geom name="floor" size="3 3 0.1" pos="0 0 -0.002" type="plane" rgba="0.9 0.91 0.93 1"/>
+    <geom name="table_top" size="0.58 0.30 0.02" pos="0 0.25 -0.02" type="box" rgba="0.45 0.53 0.47 1" condim="4" friction="1.2 0.02 0.01"/>
+    <geom name="box_bottom" size="0.085 0.075 0.004" pos="-0.05 0.28 0.004" type="box" rgba="0.76 0.6 0.42 1"/>
+    <geom name="box_w1" size="0.085 0.005 0.028" pos="-0.05 0.205 0.028" type="box" rgba="0.76 0.6 0.42 1"/>
+    <geom name="box_w2" size="0.085 0.005 0.028" pos="-0.05 0.355 0.028" type="box" rgba="0.76 0.6 0.42 1"/>
+    <geom name="box_w3" size="0.005 0.075 0.028" pos="-0.135 0.28 0.028" type="box" rgba="0.76 0.6 0.42 1"/>
+    <geom name="box_w4" size="0.005 0.075 0.028" pos="0.035 0.28 0.028" type="box" rgba="0.76 0.6 0.42 1"/>
+    <camera name="cam_front" pos="-0.10 0.72 0.60" xyaxes="-1 0 0 0 -0.75 0.66" fovy="54"/>
+    <light pos="0 0.5 1.8" dir="0 -0.196116 -0.980581" diffuse="0.85 0.85 0.85"/>
+    <light pos="-0.8 -0.5 1.4" dir="0.357771 0.268328 -0.894427" diffuse="0.45 0.45 0.5"/>
+    <body name="target_block" pos="-0.26 0.30 0.022">
+      <joint name="target_block_free" type="free"/>
+      <geom name="target_block_geom" size="0.022 0.022 0.022" type="box" rgba="0.95 0.72 0.12 1" mass="0.06" condim="4" friction="2.5 0.05 0.01" solref="0.005 1" solimp="0.95 0.99 0.001"/>
+    </body>
+    <frame name="left_mount" pos="-0.26 0 0" quat="0.707107 0 0 0.707107">
+      <body name="left_dummy_link">
+        <body name="left_base_link">
+          <inertial pos="-0.00473641 2.56829e-05 0.0414515" quat="0.70428 0.0342876 0.0339752 0.708279" mass="1.02" diaginertia="0.00282612 0.00269117 0.000879394"/>
+          <geom pos="5.72459e-17 1.69407e-20 -2.498e-16" quat="1 0 0 0" type="mesh" rgba="0.3 0.33 0.38 1" mesh="left_base_link"/>
+          <body name="left_link1" pos="0 0 0.123">
+            <inertial pos="0.000121505 0.000104632 -0.00438597" quat="0.682111 0.730899 0.0143111 -0.0175062" mass="0.71" diaginertia="0.000489262 0.000439887 0.000404551"/>
+            <joint name="left_joint1" range="-2.618 2.618" actuatorfrcrange="-100 100" damping="2" armature="0.05"/>
+            <geom quat="1 0 0 0" type="mesh" rgba="0.3 0.33 0.38 1" mesh="left_link1" contype="0" conaffinity="0"/>
+            <body name="left_link2" quat="0.0480084 -0.0480134 -0.705476 -0.705474">
+              <inertial pos="0.198666 -0.0109269 0.00142122" quat="0.510131 0.475586 0.525075 0.48773" mass="1.17" diaginertia="0.0679032 0.067745 0.00111966"/>
+              <joint name="left_joint2" range="0 3.14" actuatorfrcrange="-100 100" damping="2" armature="0.05"/>
+              <geom pos="-8.04912e-16 6.76542e-17 -2.60209e-18" quat="1 0 0 0" type="mesh" rgba="0.3 0.33 0.38 1" mesh="left_link2" contype="0" conaffinity="0"/>
+              <body name="left_link3" pos="0.28503 0 0" quat="0.623996 0 0 -0.781427">
+                <inertial pos="-0.0202738 -0.133915 -0.000458683" quat="0.706282 0.705111 0.0532205 0.0339398" mass="0.5" diaginertia="0.0138227 0.0138032 0.000244685"/>
+                <joint name="left_joint3" range="-2.967 0" actuatorfrcrange="-100 100" damping="2" armature="0.05"/>
+                <geom quat="1 0 0 0" type="mesh" rgba="0.3 0.33 0.38 1" mesh="left_link3" contype="0" conaffinity="0"/>
+                <body name="left_link4" pos="-0.021984 -0.25075 0" quat="0.707105 0.707108 0 0">
+                  <inertial pos="-9.66636e-05 0.000876064 -0.00496881" quat="0.714689 -0.0948484 0.0635223 0.690064" mass="0.38" diaginertia="0.000191586 0.000185052 0.000152863"/>
+                  <joint name="left_joint4" range="-1.745 1.745" actuatorfrcrange="-100 100" damping="2" armature="0.03"/>
+                  <geom quat="1 0 0 0" type="mesh" rgba="0.3 0.33 0.38 1" mesh="left_link4" contype="0" conaffinity="0"/>
+                  <body name="left_link5" quat="0.707105 -0.707108 0 0">
+                    <inertial pos="-4.10554e-05 -0.0566487 -0.00372058" quat="0.709589 0.704614 0.00134613 -0.00132656" mass="0.383" diaginertia="0.00166169 0.00164328 0.000185028"/>
+                    <joint name="left_joint5" range="-1.22 1.22" actuatorfrcrange="-100 100" damping="2" armature="0.03"/>
+                    <geom pos="1.16552e-18 2.498e-16 3.72966e-17" quat="1 0 0 0" type="mesh" rgba="0.3 0.33 0.38 1" mesh="left_link5" contype="0" conaffinity="0"/>
+                    <body name="left_link6" pos="8.8259e-05 -0.091 0" quat="0.707105 0.707108 0 0">
+                      <inertial pos="-8.82591e-05 9.05984e-06 -0.002" quat="0.5 0.5 -0.5 0.5" mass="0.05" diaginertia="1e-04 1e-04 1e-04"/>
+                      <joint name="left_joint6" range="-2.0944 2.0944" actuatorfrcrange="-100 100" damping="2" armature="0.02"/>
+                      <geom quat="1 0 0 0" type="mesh" rgba="0.3 0.33 0.38 1" mesh="left_link6" contype="0" conaffinity="0"/>
+                      <camera name="left_cam_wrist" pos="0.065 0 0.02" xyaxes="0 1 0 1 0 0" fovy="65"/>
+                      <site name="left_tcp" pos="0 0 0.135" size="0.006" rgba="1 0.2 0.2 0"/>
+                      <body name="left_gripper_base">
+                        <inertial pos="-0.000183807 8.05033e-05 0.0321437" quat="0.999976 9.08445e-05 0.00689641 0.000788512" mass="0.45" diaginertia="0.000929442 0.000714469 0.000394318"/>
+                        <geom quat="1 0 0 0" type="mesh" rgba="0.3 0.33 0.38 1" mesh="left_gripper_base" contype="0" conaffinity="0"/>
+                        <body name="left_link7" pos="0 0 0.1358" quat="0.707105 0.707108 0 0">
+                          <inertial pos="0.000651232 -0.049193 0.00972259" quat="0.477798 0.572974 -0.518028 0.418398" mass="0.05" diaginertia="1e-04 1e-04 1e-04"/>
+                          <joint name="left_joint7" type="slide" range="0 0.035" actuatorfrcrange="-8 8" damping="2" armature="0.02"/>
+                          <geom pos="-2.81893e-18 3.19189e-16 -6.245e-17" quat="1 0 0 0" type="mesh" rgba="0.2 0.22 0.25 1" mesh="left_link7" contype="0" conaffinity="0"/>
+                          <geom name="left_pad7" type="box" pos="0 -0.018 0.005" size="0.010 0.018 0.005" rgba="0.12 0.14 0.16 1" condim="4" friction="2.5 0.05 0.01" solref="0.01 1" solimp="0.95 0.99 0.001"/>
+                        </body>
+                        <body name="left_link8" pos="0 0 0.1358" quat="-2.59734e-06 -2.59735e-06 -0.707108 -0.707105">
+                          <inertial pos="0.000651232 -0.049193 0.00972259" quat="0.477798 0.572974 -0.518028 0.418398" mass="0.05" diaginertia="1e-04 1e-04 1e-04"/>
+                          <joint name="left_joint8" type="slide" range="-0.035 0" actuatorfrcrange="-8 8" damping="2" armature="0.02" axis="0 0 -1"/>
+                          <geom pos="-2.81893e-18 3.19189e-16 -6.245e-17" quat="1 0 0 0" type="mesh" rgba="0.2 0.22 0.25 1" mesh="left_link8" contype="0" conaffinity="0"/>
+                          <geom name="left_pad8" type="box" pos="0 -0.018 0.005" size="0.010 0.018 0.005" rgba="0.12 0.14 0.16 1" condim="4" friction="2.5 0.05 0.01" solref="0.01 1" solimp="0.95 0.99 0.001"/>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </frame>
+    <frame name="right_mount" pos="0.26 0 0" quat="0.707107 0 0 0.707107">
+      <body name="right_dummy_link">
+        <body name="right_base_link">
+          <inertial pos="-0.00473641 2.56829e-05 0.0414515" quat="0.70428 0.0342876 0.0339752 0.708279" mass="1.02" diaginertia="0.00282612 0.00269117 0.000879394"/>
+          <geom pos="5.72459e-17 1.69407e-20 -2.498e-16" quat="1 0 0 0" type="mesh" rgba="0.3 0.33 0.38 1" mesh="right_base_link"/>
+          <body name="right_link1" pos="0 0 0.123">
+            <inertial pos="0.000121505 0.000104632 -0.00438597" quat="0.682111 0.730899 0.0143111 -0.0175062" mass="0.71" diaginertia="0.000489262 0.000439887 0.000404551"/>
+            <joint name="right_joint1" range="-2.618 2.618" actuatorfrcrange="-100 100" damping="2"/>
+            <geom quat="1 0 0 0" type="mesh" rgba="0.3 0.33 0.38 1" mesh="right_link1"/>
+            <body name="right_link2" quat="0.0480084 -0.0480134 -0.705476 -0.705474">
+              <inertial pos="0.198666 -0.0109269 0.00142122" quat="0.510131 0.475586 0.525075 0.48773" mass="1.17" diaginertia="0.0679032 0.067745 0.00111966"/>
+              <joint name="right_joint2" range="0 3.14" actuatorfrcrange="-100 100" damping="2"/>
+              <geom pos="-8.04912e-16 6.76542e-17 -2.60209e-18" quat="1 0 0 0" type="mesh" rgba="0.3 0.33 0.38 1" mesh="right_link2"/>
+              <body name="right_link3" pos="0.28503 0 0" quat="0.623996 0 0 -0.781427">
+                <inertial pos="-0.0202738 -0.133915 -0.000458683" quat="0.706282 0.705111 0.0532205 0.0339398" mass="0.5" diaginertia="0.0138227 0.0138032 0.000244685"/>
+                <joint name="right_joint3" range="-2.967 0" actuatorfrcrange="-100 100" damping="2"/>
+                <geom quat="1 0 0 0" type="mesh" rgba="0.3 0.33 0.38 1" mesh="right_link3"/>
+                <body name="right_link4" pos="-0.021984 -0.25075 0" quat="0.707105 0.707108 0 0">
+                  <inertial pos="-9.66636e-05 0.000876064 -0.00496881" quat="0.714689 -0.0948484 0.0635223 0.690064" mass="0.38" diaginertia="0.000191586 0.000185052 0.000152863"/>
+                  <joint name="right_joint4" range="-1.745 1.745" actuatorfrcrange="-100 100" damping="2"/>
+                  <geom quat="1 0 0 0" type="mesh" rgba="0.3 0.33 0.38 1" mesh="right_link4"/>
+                  <body name="right_link5" quat="0.707105 -0.707108 0 0">
+                    <inertial pos="-4.10554e-05 -0.0566487 -0.00372058" quat="0.709589 0.704614 0.00134613 -0.00132656" mass="0.383" diaginertia="0.00166169 0.00164328 0.000185028"/>
+                    <joint name="right_joint5" range="-1.22 1.22" actuatorfrcrange="-100 100" damping="2"/>
+                    <geom pos="1.16552e-18 2.498e-16 3.72966e-17" quat="1 0 0 0" type="mesh" rgba="0.3 0.33 0.38 1" mesh="right_link5"/>
+                    <body name="right_link6" pos="8.8259e-05 -0.091 0" quat="0.707105 0.707108 0 0">
+                      <inertial pos="-8.82591e-05 9.05984e-06 -0.002" quat="0.5 0.5 -0.5 0.5" mass="0.007" diaginertia="1.06739e-06 5.73016e-07 5.73016e-07"/>
+                      <joint name="right_joint6" range="-2.0944 2.0944" actuatorfrcrange="-100 100" damping="2"/>
+                      <geom quat="1 0 0 0" type="mesh" rgba="0.3 0.33 0.38 1" mesh="right_link6"/>
+                      <camera name="right_cam_wrist" pos="0.065 0 0.02" xyaxes="0 1 0 1 0 0" fovy="65"/>
+                      <body name="right_gripper_base">
+                        <inertial pos="-0.000183807 8.05033e-05 0.0321437" quat="0.999976 9.08445e-05 0.00689641 0.000788512" mass="0.45" diaginertia="0.000929442 0.000714469 0.000394318"/>
+                        <geom quat="1 0 0 0" type="mesh" rgba="0.3 0.33 0.38 1" mesh="right_gripper_base"/>
+                        <body name="right_link7" pos="0 0 0.1358" quat="0.707105 0.707108 0 0">
+                          <inertial pos="0.000651232 -0.049193 0.00972259" quat="0.477798 0.572974 -0.518028 0.418398" mass="0.025" diaginertia="7.74531e-05 7.36783e-05 5.0886e-06"/>
+                          <joint name="right_joint7" type="slide" range="0 0.035" actuatorfrcrange="-10 10" damping="1"/>
+                          <geom pos="-2.81893e-18 3.19189e-16 -6.245e-17" quat="1 0 0 0" type="mesh" rgba="0.3 0.33 0.38 1" mesh="right_link7"/>
+                        </body>
+                        <body name="right_link8" pos="0 0 0.1358" quat="-2.59734e-06 -2.59735e-06 -0.707108 -0.707105">
+                          <inertial pos="0.000651232 -0.049193 0.00972259" quat="0.477798 0.572974 -0.518028 0.418398" mass="0.025" diaginertia="7.74531e-05 7.36783e-05 5.0886e-06"/>
+                          <joint name="right_joint8" type="slide" range="-0.035 0" actuatorfrcrange="-10 10" damping="1" axis="0 0 -1"/>
+                          <geom pos="-2.81893e-18 3.19189e-16 -6.245e-17" quat="1 0 0 0" type="mesh" rgba="0.3 0.33 0.38 1" mesh="right_link8"/>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </frame>
+  </worldbody>
+
+  <actuator>
+    <general name="left_act_joint1" joint="left_joint1" ctrlrange="-3.1416 3.1416" biastype="affine" gainprm="500" biasprm="0 -500 -25"/>
+    <general name="left_act_joint2" joint="left_joint2" ctrlrange="-3.1416 3.1416" biastype="affine" gainprm="600" biasprm="0 -600 -30"/>
+    <general name="left_act_joint3" joint="left_joint3" ctrlrange="-3.1416 3.1416" biastype="affine" gainprm="500" biasprm="0 -500 -25"/>
+    <general name="left_act_joint4" joint="left_joint4" ctrlrange="-3.1416 3.1416" biastype="affine" gainprm="350" biasprm="0 -350 -10"/>
+    <general name="left_act_joint5" joint="left_joint5" ctrlrange="-3.1416 3.1416" biastype="affine" gainprm="350" biasprm="0 -350 -10"/>
+    <general name="left_act_joint6" joint="left_joint6" ctrlrange="-3.1416 3.1416" biastype="affine" gainprm="300" biasprm="0 -300 -8"/>
+    <general name="left_act_joint7" joint="left_joint7" ctrlrange="-0.04 0.04" biastype="affine" gainprm="160" biasprm="0 -160 -12"/>
+    <general name="left_act_joint8" joint="left_joint8" ctrlrange="-0.04 0.04" biastype="affine" gainprm="160" biasprm="0 -160 -12"/>
+    <general name="right_act_joint1" joint="right_joint1" ctrlrange="-3.1416 3.1416" biastype="affine" gainprm="500" biasprm="0 -500 -25"/>
+    <general name="right_act_joint2" joint="right_joint2" ctrlrange="-3.1416 3.1416" biastype="affine" gainprm="600" biasprm="0 -600 -30"/>
+    <general name="right_act_joint3" joint="right_joint3" ctrlrange="-3.1416 3.1416" biastype="affine" gainprm="500" biasprm="0 -500 -25"/>
+    <general name="right_act_joint4" joint="right_joint4" ctrlrange="-3.1416 3.1416" biastype="affine" gainprm="350" biasprm="0 -350 -10"/>
+    <general name="right_act_joint5" joint="right_joint5" ctrlrange="-3.1416 3.1416" biastype="affine" gainprm="350" biasprm="0 -350 -10"/>
+    <general name="right_act_joint6" joint="right_joint6" ctrlrange="-3.1416 3.1416" biastype="affine" gainprm="300" biasprm="0 -300 -8"/>
+    <general name="right_act_joint7" joint="right_joint7" ctrlrange="-0.04 0.04" biastype="affine" gainprm="450" biasprm="0 -450 -12"/>
+    <general name="right_act_joint8" joint="right_joint8" ctrlrange="-0.04 0.04" biastype="affine" gainprm="450" biasprm="0 -450 -12"/>
+  </actuator>
+</mujoco>

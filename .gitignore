@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.usd
+*.npz
+*.mp4
+outputs/
+.venv/
+
